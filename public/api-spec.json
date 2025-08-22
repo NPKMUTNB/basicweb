@@ -1,0 +1,344 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Registration Form API",
+    "description": "API for user registration with name, email, and country selection",
+    "version": "1.0.0",
+    "contact": {
+      "name": "Registration Form API Support",
+      "email": "support@example.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/api",
+      "description": "Development server"
+    }
+  ],
+  "paths": {
+    "/register": {
+      "post": {
+        "summary": "Register a new user",
+        "description": "Creates a new user registration with name, email, and country",
+        "tags": ["Registration"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserRegistration"
+              },
+              "examples": {
+                "thai_user": {
+                  "summary": "Thai user example",
+                  "value": {
+                    "name": "สมชาย ใจดี",
+                    "email": "somchai@example.com",
+                    "country": "TH"
+                  }
+                },
+                "english_user": {
+                  "summary": "English user example",
+                  "value": {
+                    "name": "John Doe",
+                    "email": "john@example.com",
+                    "country": "US"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User registered successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationSuccess"
+                },
+                "example": {
+                  "success": true,
+                  "message": "ลงทะเบียนสำเร็จ (Registration successful)",
+                  "data": {
+                    "id": 1,
+                    "name": "สมชาย ใจดี",
+                    "email": "somchai@example.com",
+                    "country": "TH"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "missing_fields": {
+                    "summary": "Missing required fields",
+                    "value": {
+                      "success": false,
+                      "message": "กรุณากรอกข้อมูลให้ครบถ้วน (Please fill in all fields)"
+                    }
+                  },
+                  "invalid_email": {
+                    "summary": "Invalid email format",
+                    "value": {
+                      "success": false,
+                      "message": "รูปแบบอีเมลไม่ถูกต้อง (Invalid email format)"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict - email already exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "อีเมลนี้ถูกใช้แล้ว (This email is already registered)"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "เกิดข้อผิดพลาดในระบบ (Internal server error)"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/registrations": {
+      "get": {
+        "summary": "Get all registrations",
+        "description": "Retrieves all user registrations ordered by creation date (newest first)",
+        "tags": ["Registration"],
+        "responses": {
+          "200": {
+            "description": "List of registrations retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationsResponse"
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": 2,
+                      "name": "John Doe",
+                      "email": "john@example.com",
+                      "country": "US",
+                      "created_at": "2025-08-22 05:20:15"
+                    },
+                    {
+                      "id": 1,
+                      "name": "สมชาย ใจดี",
+                      "email": "somchai@example.com",
+                      "country": "TH",
+                      "created_at": "2025-08-22 05:19:11"
+                    }
+                  ],
+                  "count": 2
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "success": false,
+                  "message": "เกิดข้อผิดพลาดในระบบ (Internal server error)"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "description": "Check if the API server is running and responsive",
+        "tags": ["System"],
+        "responses": {
+          "200": {
+            "description": "Server is healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                },
+                "example": {
+                  "success": true,
+                  "message": "Server is running",
+                  "timestamp": "2025-08-22T05:19:04.390Z"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UserRegistration": {
+        "type": "object",
+        "required": ["name", "email", "country"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "description": "User's full name",
+            "example": "สมชาย ใจดี"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Valid email address",
+            "example": "somchai@example.com"
+          },
+          "country": {
+            "type": "string",
+            "enum": ["TH", "US", "GB", "JP", "KR", "CN", "SG", "MY", "VN", "PH", "ID", "IN", "AU", "CA", "DE", "FR", "IT", "ES", "NL", "OTHER"],
+            "description": "Country code",
+            "example": "TH"
+          }
+        }
+      },
+      "RegistrationSuccess": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "message": {
+            "type": "string",
+            "description": "Success message in Thai and English",
+            "example": "ลงทะเบียนสำเร็จ (Registration successful)"
+          },
+          "data": {
+            "$ref": "#/components/schemas/UserData"
+          }
+        }
+      },
+      "UserData": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Auto-generated user ID",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": "สมชาย ใจดี"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "example": "somchai@example.com"
+          },
+          "country": {
+            "type": "string",
+            "example": "TH"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Registration timestamp",
+            "example": "2025-08-22 05:19:11"
+          }
+        }
+      },
+      "RegistrationsResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserData"
+            }
+          },
+          "count": {
+            "type": "integer",
+            "description": "Total number of registrations",
+            "example": 2
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": false
+          },
+          "message": {
+            "type": "string",
+            "description": "Error message in Thai and English",
+            "example": "กรุณากรอกข้อมูลให้ครบถ้วน (Please fill in all fields)"
+          }
+        }
+      },
+      "HealthResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true
+          },
+          "message": {
+            "type": "string",
+            "example": "Server is running"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2025-08-22T05:19:04.390Z"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Registration",
+      "description": "User registration operations"
+    },
+    {
+      "name": "System",
+      "description": "System health and status operations"
+    }
+  ]
+}

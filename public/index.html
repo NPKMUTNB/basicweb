@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบฟอร์มการลงทะเบียน - Registration Form</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h1>แบบฟอร์มการลงทะเบียน</h1>
+            <h2>Registration Form</h2>
+            
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="name">ชื่อ (Name) *</label>
+                    <input type="text" id="name" name="name" required>
+                    <div class="error-message" id="nameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">อีเมล (Email) *</label>
+                    <input type="email" id="email" name="email" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="country">ประเทศ (Country) *</label>
+                    <select id="country" name="country" required>
+                        <option value="">-- เลือกประเทศ / Select Country --</option>
+                        <option value="TH">ไทย (Thailand)</option>
+                        <option value="US">สหรัฐอเมริกา (United States)</option>
+                        <option value="GB">สหราชอาณาจักร (United Kingdom)</option>
+                        <option value="JP">ญี่ปุ่น (Japan)</option>
+                        <option value="KR">เกาหลีใต้ (South Korea)</option>
+                        <option value="CN">จีน (China)</option>
+                        <option value="SG">สิงคโปร์ (Singapore)</option>
+                        <option value="MY">มาเลเซีย (Malaysia)</option>
+                        <option value="VN">เวียดนาม (Vietnam)</option>
+                        <option value="PH">ฟิลิปปินส์ (Philippines)</option>
+                        <option value="ID">อินโดนีเซีย (Indonesia)</option>
+                        <option value="IN">อินเดีย (India)</option>
+                        <option value="AU">ออสเตรเลีย (Australia)</option>
+                        <option value="CA">แคนาดา (Canada)</option>
+                        <option value="DE">เยอรมนี (Germany)</option>
+                        <option value="FR">ฝรั่งเศส (France)</option>
+                        <option value="IT">อิตาลี (Italy)</option>
+                        <option value="ES">สเปน (Spain)</option>
+                        <option value="NL">เนเธอร์แลนด์ (Netherlands)</option>
+                        <option value="OTHER">อื่นๆ (Other)</option>
+                    </select>
+                    <div class="error-message" id="countryError"></div>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" id="submitBtn">
+                        <span id="submitText">ลงทะเบียน / Register</span>
+                        <span id="loadingText" style="display: none;">กำลังบันทึก...</span>
+                    </button>
+                </div>
+            </form>
+
+            <div id="messageContainer" class="message-container"></div>
+        </div>
+
+        <div class="info-section">
+            <h3>ข้อมูลที่ลงทะเบียนแล้ว</h3>
+            <button id="viewRegistrationsBtn">ดูข้อมูลทั้งหมด</button>
+            <a href="/api-docs" target="_blank" style="display: inline-block; margin-top: 10px; padding: 10px 20px; background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); color: white; text-decoration: none; border-radius: 5px; font-weight: 500; text-align: center;">📚 API Documentation</a>
+            <div id="registrationsList" class="registrations-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

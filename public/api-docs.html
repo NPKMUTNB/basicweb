@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Specification - Registration Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .nav-menu {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid #dee2e6;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .nav-menu a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 5px;
+        }
+
+        .nav-menu a:hover {
+            color: white;
+            background: #667eea;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        h2 {
+            color: #667eea;
+            margin: 30px 0 15px 0;
+            font-size: 24px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #555;
+            margin: 20px 0 10px 0;
+            font-size: 18px;
+        }
+
+        .endpoint {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .endpoint-header {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .method {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .method.post { background: #28a745; }
+        .method.get { background: #17a2b8; }
+
+        .endpoint-content {
+            padding: 20px;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .response-examples {
+            display: grid;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .response-example {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .response-header {
+            background: #e9ecef;
+            padding: 10px 15px;
+            font-weight: bold;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .response-header.success { background: #d4edda; color: #155724; }
+        .response-header.error { background: #f8d7da; color: #721c24; }
+
+        .api-tester {
+            background: #f8f9fa;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-container {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .result-container.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .result-container.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .status-codes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .status-code {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .status-code.success { border-left: 4px solid #28a745; }
+        .status-code.error { border-left: 4px solid #dc3545; }
+        .status-code.info { border-left: 4px solid #17a2b8; }
+
+        .schema-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .schema-table th,
+        .schema-table td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .schema-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .required {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .optional {
+            color: #6c757d;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .status-codes {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>API Specification</h1>
+            <p>Registration Form API Documentation & Testing Interface</p>
+        </div>
+
+        <div class="nav-menu">
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#authentication">Authentication</a></li>
+                <li><a href="#endpoints">Endpoints</a></li>
+                <li><a href="#testing">API Testing</a></li>
+                <li><a href="#examples">Examples</a></li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <section id="overview">
+                <h2>API Overview</h2>
+                <p><strong>Base URL:</strong> <code>http://localhost:3000/api</code></p>
+                <p><strong>Content-Type:</strong> <code>application/json</code></p>
+                <p><strong>Response Format:</strong> JSON</p>
+                
+                <h3>Status Codes</h3>
+                <div class="status-codes">
+                    <div class="status-code success">
+                        <h4>200 OK</h4>
+                        <p>Request successful</p>
+                    </div>
+                    <div class="status-code success">
+                        <h4>201 Created</h4>
+                        <p>Resource created successfully</p>
+                    </div>
+                    <div class="status-code error">
+                        <h4>400 Bad Request</h4>
+                        <p>Invalid request data</p>
+                    </div>
+                    <div class="status-code error">
+                        <h4>409 Conflict</h4>
+                        <p>Resource already exists</p>
+                    </div>
+                    <div class="status-code error">
+                        <h4>500 Internal Server Error</h4>
+                        <p>Server error</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="authentication">
+                <h2>Authentication</h2>
+                <p>Currently, the API does not require authentication. All endpoints are publicly accessible.</p>
+            </section>
+
+            <section id="endpoints">
+                <h2>API Endpoints</h2>
+
+                <!-- Register User Endpoint -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span>/api/register</span>
+                        <span>Register a new user</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <h4>Request Schema</h4>
+                        <table class="schema-table">
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>name</td>
+                                    <td>string</td>
+                                    <td><span class="required">Required</span></td>
+                                    <td>User's full name (min 2 characters)</td>
+                                </tr>
+                                <tr>
+                                    <td>email</td>
+                                    <td>string</td>
+                                    <td><span class="required">Required</span></td>
+                                    <td>Valid email address</td>
+                                </tr>
+                                <tr>
+                                    <td>country</td>
+                                    <td>string</td>
+                                    <td><span class="required">Required</span></td>
+                                    <td>Country code (e.g., TH, US, JP)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>Request Example</h4>
+                        <div class="code-block">
+{
+  "name": "สมชาย ใจดี",
+  "email": "somchai@example.com",
+  "country": "TH"
+}
+                        </div>
+
+                        <h4>Response Examples</h4>
+                        <div class="response-examples">
+                            <div class="response-example">
+                                <div class="response-header success">201 Created - Success</div>
+                                <div class="code-block">
+{
+  "success": true,
+  "message": "ลงทะเบียนสำเร็จ (Registration successful)",
+  "data": {
+    "id": 1,
+    "name": "สมชาย ใจดี",
+    "email": "somchai@example.com",
+    "country": "TH"
+  }
+}
+                                </div>
+                            </div>
+                            <div class="response-example">
+                                <div class="response-header error">400 Bad Request - Validation Error</div>
+                                <div class="code-block">
+{
+  "success": false,
+  "message": "กรุณากรอกข้อมูลให้ครบถ้วน (Please fill in all fields)"
+}
+                                </div>
+                            </div>
+                            <div class="response-example">
+                                <div class="response-header error">409 Conflict - Duplicate Email</div>
+                                <div class="code-block">
+{
+  "success": false,
+  "message": "อีเมลนี้ถูกใช้แล้ว (This email is already registered)"
+}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Get Registrations Endpoint -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span>/api/registrations</span>
+                        <span>Get all registrations</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <h4>Response Example</h4>
+                        <div class="response-examples">
+                            <div class="response-example">
+                                <div class="response-header success">200 OK - Success</div>
+                                <div class="code-block">
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "name": "สมชาย ใจดี",
+      "email": "somchai@example.com",
+      "country": "TH",
+      "created_at": "2025-08-22 05:19:11"
+    },
+    {
+      "id": 2,
+      "name": "John Doe",
+      "email": "john@example.com",
+      "country": "US",
+      "created_at": "2025-08-22 05:20:15"
+    }
+  ],
+  "count": 2
+}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Check Endpoint -->
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span>/api/health</span>
+                        <span>Health check</span>
+                    </div>
+                    <div class="endpoint-content">
+                        <h4>Response Example</h4>
+                        <div class="response-examples">
+                            <div class="response-example">
+                                <div class="response-header success">200 OK - Success</div>
+                                <div class="code-block">
+{
+  "success": true,
+  "message": "Server is running",
+  "timestamp": "2025-08-22T05:19:04.390Z"
+}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="testing">
+                <h2>API Testing Interface</h2>
+                
+                <div class="api-tester">
+                    <h3>Test Registration API</h3>
+                    <form id="testForm">
+                        <div class="form-group">
+                            <label for="testName">Name:</label>
+                            <input type="text" id="testName" placeholder="Enter name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="testEmail">Email:</label>
+                            <input type="email" id="testEmail" placeholder="Enter email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="testCountry">Country:</label>
+                            <select id="testCountry" required>
+                                <option value="">Select Country</option>
+                                <option value="TH">Thailand</option>
+                                <option value="US">United States</option>
+                                <option value="GB">United Kingdom</option>
+                                <option value="JP">Japan</option>
+                                <option value="KR">South Korea</option>
+                                <option value="CN">China</option>
+                                <option value="SG">Singapore</option>
+                                <option value="MY">Malaysia</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn" id="testBtn">Test Registration API</button>
+                        <button type="button" class="btn" id="getRegistrationsBtn" style="margin-left: 10px; background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">Get All Registrations</button>
+                        <button type="button" class="btn" id="healthCheckBtn" style="margin-left: 10px; background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);">Health Check</button>
+                    </form>
+
+                    <div id="testResult" class="result-container"></div>
+                </div>
+            </section>
+
+            <section id="examples">
+                <h2>cURL Examples</h2>
+                
+                <h3>Register a New User</h3>
+                <div class="code-block">
+curl -X POST http://localhost:3000/api/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "สมชาย ใจดี",
+    "email": "somchai@example.com",
+    "country": "TH"
+  }'
+                </div>
+
+                <h3>Get All Registrations</h3>
+                <div class="code-block">
+curl -X GET http://localhost:3000/api/registrations
+                </div>
+
+                <h3>Health Check</h3>
+                <div class="code-block">
+curl -X GET http://localhost:3000/api/health
+                </div>
+            </section>
+
+            <footer style="text-align: center; margin-top: 50px; padding: 20px; border-top: 1px solid #dee2e6; color: #666;">
+                <p>Registration Form API Specification</p>
+                <p>Interactive documentation with testing interface</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('.nav-menu a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // API Testing functionality
+        const testForm = document.getElementById('testForm');
+        const testResult = document.getElementById('testResult');
+        const testBtn = document.getElementById('testBtn');
+        const getRegistrationsBtn = document.getElementById('getRegistrationsBtn');
+        const healthCheckBtn = document.getElementById('healthCheckBtn');
+
+        function showResult(data, isSuccess) {
+            testResult.className = `result-container ${isSuccess ? 'success' : 'error'}`;
+            testResult.style.display = 'block';
+            testResult.innerHTML = `
+                <h4>${isSuccess ? 'Success' : 'Error'}</h4>
+                <pre>${JSON.stringify(data, null, 2)}</pre>
+            `;
+        }
+
+        function setButtonLoading(button, loading) {
+            button.disabled = loading;
+            if (loading) {
+                button.textContent = 'Loading...';
+            } else {
+                switch(button.id) {
+                    case 'testBtn':
+                        button.textContent = 'Test Registration API';
+                        break;
+                    case 'getRegistrationsBtn':
+                        button.textContent = 'Get All Registrations';
+                        break;
+                    case 'healthCheckBtn':
+                        button.textContent = 'Health Check';
+                        break;
+                }
+            }
+        }
+
+        // Test registration API
+        testForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const data = {
+                name: document.getElementById('testName').value,
+                email: document.getElementById('testEmail').value,
+                country: document.getElementById('testCountry').value
+            };
+
+            setButtonLoading(testBtn, true);
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+                showResult(result, response.ok);
+
+            } catch (error) {
+                showResult({ error: 'Network error: ' + error.message }, false);
+            } finally {
+                setButtonLoading(testBtn, false);
+            }
+        });
+
+        // Get all registrations
+        getRegistrationsBtn.addEventListener('click', async function() {
+            setButtonLoading(getRegistrationsBtn, true);
+
+            try {
+                const response = await fetch('/api/registrations');
+                const result = await response.json();
+                showResult(result, response.ok);
+
+            } catch (error) {
+                showResult({ error: 'Network error: ' + error.message }, false);
+            } finally {
+                setButtonLoading(getRegistrationsBtn, false);
+            }
+        });
+
+        // Health check
+        healthCheckBtn.addEventListener('click', async function() {
+            setButtonLoading(healthCheckBtn, true);
+
+            try {
+                const response = await fetch('/api/health');
+                const result = await response.json();
+                showResult(result, response.ok);
+
+            } catch (error) {
+                showResult({ error: 'Network error: ' + error.message }, false);
+            } finally {
+                setButtonLoading(healthCheckBtn, false);
+            }
+        });
+
+        // Highlight current section in navigation
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.background = 'transparent';
+                link.style.color = '#667eea';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.background = '#667eea';
+                    link.style.color = 'white';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
